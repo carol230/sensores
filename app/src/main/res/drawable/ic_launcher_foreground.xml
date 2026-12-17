@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Ícono: pedazo de laberinto con la bolita y la meta -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <!-- muros -->
+    <path
+        android:fillColor="#7B6CF6"
+        android:pathData="M30,30h48v8h-48z M30,38h8v40h-8z M46,46h24v8h-24z M62,54h8v24h-8z M38,70h16v8h-16z" />
+    <!-- meta -->
+    <path
+        android:fillColor="#2EE6A6"
+        android:pathData="M74,66m-5,0a5,5 0,1 1,10 0a5,5 0,1 1,-10 0" />
+    <!-- bolita -->
+    <path
+        android:fillColor="#FF5D73"
+        android:pathData="M50,62m-7,0a7,7 0,1 1,14 0a7,7 0,1 1,-14 0" />
+    <path
+        android:fillColor="#FFB3BF"
+        android:pathData="M47.5,59.5m-2.2,0a2.2,2.2 0,1 1,4.4 0a2.2,2.2 0,1 1,-4.4 0" />
+</vector>
