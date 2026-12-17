@@ -90,27 +90,76 @@ fun SensorPanelScreen(sensores: SensorHub, onVolver: () -> Unit) {
         }
 
         TarjetaSensor("✋", "Proximidad", sensores.proximity, "cm") { sensor ->
-            val cerca = sensores.isNear
-            Box(
-                Modifier
-                    .fillMaxWidth()
-                    .height(56.dp)
-                    .clip(RoundedCornerShape(14.dp))
-                    .background(if (cerca) Bola else Meta.copy(alpha = 0.25f)),
-                contentAlignment = Alignment.Center,
-            ) {
+            Indicador(
+                activo = sensores.proximityNear,
+                textoActivo = "CERCA · algo tapa el sensor",
+                textoInactivo = "LEJOS · nada encima",
+            )
+            if (sensores.proximityCm < 0f) {
                 Text(
-                    if (cerca) "CERCA · algo tapa el sensor" else "LEJOS · nada encima",
-                    fontWeight = FontWeight.Bold,
-                    color = Texto,
+                    "Todavía no llegan lecturas. En varios Xiaomi este sensor es virtual y solo funciona en llamadas, por eso la app usa también el sensor de luz.",
+                    style = MaterialTheme.typography.bodySmall,
+                    color = TextoSuave,
+                )
+            } else {
+                Text(
+                    "Distancia reportada ${fmt(sensores.proximityCm)} cm (rango máximo ${fmt(sensor.maximumRange)} cm)",
+                    style = MaterialTheme.typography.bodySmall,
                 )
             }
+        }
+
+        TarjetaSensor("💡", "Luz ambiental", sensores.light, "lux") {
+            Indicador(
+                activo = sensores.lightCovered,
+                textoActivo = "TAPADO · la luz cayó de golpe",
+                textoInactivo = "Con luz · nada encima",
+            )
             Text(
-                "Distancia reportada ${fmt(sensores.proximityCm)} cm (rango máximo ${fmt(sensor.maximumRange)} cm)",
+                "Luz actual ${fmt(sensores.lux)} lux · Referencia ${fmt(sensores.luxBaseline)} lux",
                 style = MaterialTheme.typography.bodySmall,
             )
-            Text("Veces tapado ${sensores.nearCount}", color = Estrella, fontWeight = FontWeight.Bold)
+            Text(
+                "Se considera tapado cuando la luz baja a menos del 12 % de la referencia. Tapa la zona de la cámara frontal para probarlo.",
+                style = MaterialTheme.typography.bodySmall,
+                color = TextoSuave,
+            )
         }
+
+        Card(
+            colors = CardDefaults.cardColors(containerColor = Tarjeta),
+            shape = RoundedCornerShape(20.dp),
+            modifier = Modifier.fillMaxWidth(),
+        ) {
+            Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
+                Text("⏸ Pausa del juego", style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold)
+                Indicador(
+                    activo = sensores.isNear,
+                    textoActivo = "PANTALLA TAPADA · el juego se pausaría",
+                    textoInactivo = "Pantalla libre",
+                )
+                Text("Veces tapado ${sensores.nearCount}", color = Estrella, fontWeight = FontWeight.Bold)
+            }
+        }
+    }
+}
+
+@Composable
+private fun Indicador(activo: Boolean, textoActivo: String, textoInactivo: String) {
+    Box(
+        Modifier
+            .fillMaxWidth()
+            .height(52.dp)
+            .clip(RoundedCornerShape(14.dp))
+            .background(if (activo) Bola else Meta.copy(alpha = 0.25f)),
+        contentAlignment = Alignment.Center,
+    ) {
+        Text(
+            if (activo) textoActivo else textoInactivo,
+            fontWeight = FontWeight.Bold,
+            color = Texto,
+            textAlign = TextAlign.Center,
+        )
     }
 }
 

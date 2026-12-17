@@ -107,7 +107,10 @@ fun HomeScreen(
         Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(6.dp)) {
             Disponible("Acelerómetro", sensores.accelerometer != null, Modifier.weight(1f))
             Disponible("Giroscopio", sensores.gyroscope != null, Modifier.weight(1f))
+        }
+        Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(6.dp)) {
             Disponible("Proximidad", sensores.proximity != null, Modifier.weight(1f))
+            Disponible("Luz", sensores.light != null, Modifier.weight(1f))
         }
 
         Spacer(Modifier.height(8.dp))

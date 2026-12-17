@@ -240,7 +240,7 @@ fun GameScreen(
                     true,
                     Modifier.weight(1f),
                 )
-                Pista("✋", "Tapa: pausa", sensores.proximity != null, Modifier.weight(1f))
+                Pista("✋", "Tapa: pausa", sensores.canDetectCover, Modifier.weight(1f))
                 Pista("💥", "Agita: reinicia", sensores.accelerometer != null, Modifier.weight(1f))
             }
         }
@@ -300,7 +300,8 @@ fun GameScreen(
                         Text("✋", fontSize = 64.sp)
                         Text("Modo ahorro", style = MaterialTheme.typography.headlineMedium, fontWeight = FontWeight.Bold)
                         Text(
-                            "El sensor de proximidad está tapado.\nDestapa la parte de arriba de la pantalla para seguir.",
+                            (if (sensores.lightCovered && !sensores.proximityNear) "El sensor de luz está tapado." else "El sensor de proximidad está tapado.") +
+                                "\nDestapa la parte de arriba de la pantalla para seguir.",
                             textAlign = TextAlign.Center,
                             color = TextoSuave,
                             modifier = Modifier.padding(16.dp),
